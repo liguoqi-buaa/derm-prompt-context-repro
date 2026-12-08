@@ -1,0 +1,44 @@
+{
+  "csv": "results_qwen3_vl_8b_20261126_150548.csv",
+  "n_images": 200,
+  "n_patients": 200,
+  "n_boot": 2000,
+  "seed": 42,
+  "auroc": {
+    "A_visual": 0.7353766025641025,
+    "B_meta_raw": 0.8509114583333334,
+    "C_meta_curated": 0.8240184294871795,
+    "D_meta_shuf": 0.5795272435897436,
+    "E_meta_only": 0.8116486378205128,
+    "F_empty_ctx": 0.7387820512820513
+  },
+  "delta": {
+    "B_meta_raw-A_visual": 0.11553485576923084,
+    "B_meta_raw-D_meta_shuf": 0.27138421474358976,
+    "B_meta_raw-F_empty_ctx": 0.11212940705128205,
+    "C_meta_curated-A_visual": 0.08864182692307698,
+    "F_empty_ctx-A_visual": 0.003405448717948789,
+    "C_meta_curated-F_empty_ctx": 0.0852363782051282,
+    "D_meta_shuf-F_empty_ctx": -0.1592548076923077,
+    "D_meta_shuf-A_visual": -0.15584935897435892,
+    "E_meta_only-A_visual": 0.07627203525641024
+  },
+  "p_raw": {
+    "B_meta_raw-A_visual": 0.0005,
+    "B_meta_raw-D_meta_shuf": 0.0005,
+    "B_meta_raw-F_empty_ctx": 0.0005,
+    "C_meta_curated-A_visual": 0.0045,
+    "F_empty_ctx-A_visual": 0.335,
+    "C_meta_curated-F_empty_ctx": 0.0065,
+    "D_meta_shuf-F_empty_ctx": 0.001,
+    "D_meta_shuf-A_visual": 0.001,
+    "E_meta_only-A_visual": 0.0265
+  },
+  "p_holm_primary": {
+    "B_meta_raw-A_visual": 0.0015,
+    "B_meta_raw-D_meta_shuf": 0.0015,
+    "B_meta_raw-F_empty_ctx": 0.0015
+  },
+  "verdict": "PASS_K0",
+  "created_at": "2026-11-27T01:33:49"
+}

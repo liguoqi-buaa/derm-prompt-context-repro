@@ -1,0 +1,42 @@
+{
+  "csv": "results_qwen2_5_vl_3b_20261126_155003.csv",
+  "n_images": 200,
+  "n_patients": 200,
+  "n_boot": 2000,
+  "seed": 42,
+  "auroc": {
+    "A_visual": 0.5968048878205128,
+    "C_meta_curated": 0.7457431891025641,
+    "G_book_abcd": 0.5893429487179487,
+    "H_book_7point": 0.6104266826923077,
+    "I_meta_abcd": 0.6898036858974359,
+    "J_rules_inv": 0.5632512019230769
+  },
+  "delta": {
+    "C_meta_curated-A_visual": 0.14893830128205132,
+    "G_book_abcd-A_visual": -0.007461939102564097,
+    "G_book_abcd-J_rules_inv": 0.026091746794871806,
+    "H_book_7point-A_visual": 0.013621794871794934,
+    "I_meta_abcd-C_meta_curated": -0.055939503205128194,
+    "I_meta_abcd-G_book_abcd": 0.10046073717948723,
+    "H_book_7point-J_rules_inv": 0.04717548076923084,
+    "C_meta_curated-J_rules_inv": 0.18249198717948723
+  },
+  "p_raw": {
+    "C_meta_curated-A_visual": 0.0005,
+    "G_book_abcd-A_visual": 0.4055,
+    "G_book_abcd-J_rules_inv": 0.0555,
+    "H_book_7point-A_visual": 0.317,
+    "I_meta_abcd-C_meta_curated": 0.007,
+    "I_meta_abcd-G_book_abcd": 0.0095,
+    "H_book_7point-J_rules_inv": 0.0055,
+    "C_meta_curated-J_rules_inv": 0.0005
+  },
+  "p_holm_primary": {
+    "C_meta_curated-A_visual": 0.0015,
+    "G_book_abcd-J_rules_inv": 0.111,
+    "G_book_abcd-A_visual": 0.4055
+  },
+  "verdict": "FACTS_WIN_BOOK_RULES_NULL",
+  "created_at": "2026-11-27T01:33:58"
+}

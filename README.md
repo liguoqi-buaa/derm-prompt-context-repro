@@ -1,0 +1,130 @@
+# Clinical context beats textbook dermoscopy rules for smartphone skin lesions with frozen vision–language models
+
+Data, code, and results for the paired, placebo-controlled study of prompt-level clinical-fact injection into frozen vision–language models (VLMs) for smartphone skin-lesion triage.
+
+This repository is the reproducibility package accompanying the manuscript submitted to *Computer Methods and Programs in Biomedicine*.
+
+## What the study asks
+
+Two questions, both with the model and the scoring path held frozen:
+
+1. **K0** — Can structured clinical facts, supplied as text alongside the photograph, improve malignant-versus-benign discrimination, and is the gain attributable to content rather than to the mere presence of text?
+2. **K2** — Do established dermoscopy rules (ABCD, 7-point checklist) transfer to smartphone photographs, or do they fail because they encode cues the imaging modality does not expose?
+
+## Headline results
+
+| | 3B (Qwen2.5-VL-3B) | 8B (Qwen3-VL-8B) |
+|---|---|---|
+| Image only | 0.5968 | 0.7354 |
+| Curated clinical facts | **0.7457** | 0.8240 |
+| Raw clinical facts | 0.6961 | **0.8509** |
+| Textbook ABCD | 0.5893 | 0.6616 |
+| Curated facts + ABCD | 0.6898 | 0.7836 |
+
+All values are AUROC on the same 200 images (200 patients, 104 malignant). Bold marks the highest clinical-text arm in each column: curated facts in 3B, raw facts in 8B. The two models disagree on which field set is better, and the manuscript reports that disagreement rather than smoothing it. Textbook rules did not improve discrimination over image-only in either model, and appending them to clinical facts reduced AUROC in both.
+
+## Repository layout
+
+```
+code/
+  derm_common.py        shared helpers (image loading, AUC, path resolution)
+  make_splits.py        patient-level dev/test split construction
+  derm_k0_score.py      K0 scoring: six arms x two models
+  derm_k0_stats.py      K0 paired bootstrap contrasts and Holm correction
+  derm_k2_score.py      K2 scoring: six arms x two models
+  derm_k2_stats.py      K2 paired bootstrap contrasts and Holm correction
+results/
+  K0/                   per-case scores, statistics JSON, run metadata
+  K2/                   per-case scores, statistics JSON, run metadata
+  fig2_forest.csv       figure data for the forest plot
+splits/
+  dev.csv, test.csv     patient-level split used in the manuscript
+figures/
+  fig1_design.pdf       study design (vector)
+  fig2_forest.pdf       paired AUROC contrasts (vector)
+prompts/
+  (prompt text is recorded verbatim in each run_meta_*.json)
+```
+
+Each `run_meta_*.json` records the exact prompt head, tail, arm-specific texts, field lists, token caps, seed, canvas size, and prompt version. Between them the two `run_meta` files and the two `*_stats` files contain everything needed to reconstruct any reported number.
+
+## Data
+
+The study uses **PAD-UFES-20**, a public dataset of smartphone skin-lesion photographs released with clinical metadata.
+
+- Paper: Pacheco AGC et al., *Data in Brief* 2020;32:106221. doi:10.1016/j.dib.2020.106221
+- Dataset: doi:10.17632/zr7vgbcyr2.1
+
+The dataset is not redistributed here, in line with its release terms. Download it and arrange it as:
+
+```
+<PAD_UFES_ROOT>/
+  raw/PAD-UFES-20/
+    metadata.csv
+    all_images/
+      imgs_part_1/
+      imgs_part_2/
+      imgs_part_3/
+```
+
+Then point the code at it:
+
+```bash
+export PAD_UFES_ROOT=/path/to/pad-ufes-data
+export PAD_UFES_SPLIT=$PWD/splits/test.csv   # or splits/dev.csv
+export DERM_OUT=$PWD/outputs
+```
+
+## Environment
+
+Python 3.10 or later.
+
+```bash
+pip install -r requirements.txt
+```
+
+Model inference additionally requires a GPU with enough memory for the 3B and 8B checkpoints. The reported runs used a single RTX 4090. Scoring is deterministic given the seed and the input image hashes recorded in each results CSV.
+
+## Reproducing the reported numbers
+
+From the per-case scores, statistics can be recomputed without re-running inference:
+
+```bash
+python code/derm_k0_stats.py --csv results/K0/results_qwen2_5_vl_3b_20261126_150136.csv
+python code/derm_k0_stats.py --csv results/K0/results_qwen3_vl_8b_20261126_150548.csv
+python code/derm_k2_stats.py --csv results/K2/results_qwen2_5_vl_3b_20261126_155003.csv
+python code/derm_k2_stats.py --csv results/K2/results_qwen3_vl_8b_20261126_155334.csv
+```
+
+Re-running inference from scratch (requires the dataset and model weights):
+
+```bash
+python code/derm_k0_score.py --model qwen2_5_vl_3b
+python code/derm_k0_score.py --model qwen3_vl_8b
+python code/derm_k2_score.py --model qwen2_5_vl_3b
+python code/derm_k2_score.py --model qwen3_vl_8b
+```
+
+## Statistical design
+
+- Unit of analysis: the patient (n = 200).
+- All arms score the same images, so every contrast is paired.
+- Confidence intervals and p-values: patient-level bootstrap, 2,000 resamples, seed 42.
+- Multiplicity: Holm step-down within each declared contrast family, applied separately to the three pre-registered K0 contrasts and the three pre-registered K2 contrasts. Diagnostic contrasts are reported with raw bootstrap p and labelled as such.
+- Reporting follows the STARD-AI guideline (Sounderajah V et al., *Nat Med* 2025;31:3283-3289).
+
+## Known limitations
+
+- One public dataset, 200 test images, two checkpoints from a single model family.
+- Arms C and D are not token-matched: shuffling values changes the injected token count in 150 of 200 cases. Length and content are therefore not fully separable by design; the residual length effect is bounded by the empty-scaffolding arm F rather than by C against D.
+- Rule text was written by the study team from published descriptions and was not checked line by line against the original dermoscopy instruments.
+- Constrained logit scoring yields no explanations.
+- In the 8B model, the metadata-only arm (blank image, clinical text only) reached AUROC 0.8116, within 0.0124 of the best image-plus-facts arm. Much of the discriminative signal in this dataset resides in the clinical variables; the reported gains should not be read as gains in image understanding.
+
+## Licence
+
+Code is released under the MIT Licence (see `LICENSE`). Use of the derived numerical results is unrestricted; please cite the manuscript.
+
+## Citation
+
+See `CITATION.cff`.

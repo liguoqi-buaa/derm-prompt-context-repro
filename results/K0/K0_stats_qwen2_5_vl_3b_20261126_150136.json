@@ -1,0 +1,44 @@
+{
+  "csv": "results_qwen2_5_vl_3b_20261126_150136.csv",
+  "n_images": 200,
+  "n_patients": 200,
+  "n_boot": 2000,
+  "seed": 42,
+  "auroc": {
+    "A_visual": 0.5968048878205128,
+    "B_meta_raw": 0.6960637019230769,
+    "C_meta_curated": 0.7457431891025641,
+    "D_meta_shuf": 0.5419671474358975,
+    "E_meta_only": 0.5926482371794872,
+    "F_empty_ctx": 0.6532451923076923
+  },
+  "delta": {
+    "B_meta_raw-A_visual": 0.0992588141025641,
+    "B_meta_raw-D_meta_shuf": 0.1540965544871794,
+    "B_meta_raw-F_empty_ctx": 0.04281850961538458,
+    "C_meta_curated-A_visual": 0.14893830128205132,
+    "F_empty_ctx-A_visual": 0.056440304487179516,
+    "C_meta_curated-F_empty_ctx": 0.0924979967948718,
+    "D_meta_shuf-F_empty_ctx": -0.11127804487179482,
+    "D_meta_shuf-A_visual": -0.05483774038461531,
+    "E_meta_only-A_visual": -0.00415665064102555
+  },
+  "p_raw": {
+    "B_meta_raw-A_visual": 0.0075,
+    "B_meta_raw-D_meta_shuf": 0.0015,
+    "B_meta_raw-F_empty_ctx": 0.141,
+    "C_meta_curated-A_visual": 0.0005,
+    "F_empty_ctx-A_visual": 0.0065,
+    "C_meta_curated-F_empty_ctx": 0.0035,
+    "D_meta_shuf-F_empty_ctx": 0.0055,
+    "D_meta_shuf-A_visual": 0.1205,
+    "E_meta_only-A_visual": 0.473
+  },
+  "p_holm_primary": {
+    "B_meta_raw-D_meta_shuf": 0.0045000000000000005,
+    "B_meta_raw-A_visual": 0.015,
+    "B_meta_raw-F_empty_ctx": 0.141
+  },
+  "verdict": "NO_PASS_K0",
+  "created_at": "2026-11-27T01:33:47"
+}

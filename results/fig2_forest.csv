@@ -1,0 +1,25 @@
+panel,contrast,kind,model,est,lo,hi,p,p_type
+K0,B − A   raw facts,primary,3B,0.0993,0.0233,0.1755,0.015,holm
+K0,B − A   raw facts,primary,8B,0.1155,0.0538,0.1788,0.002,holm
+K0,B − F   blank scaffold,primary,3B,0.0428,-0.0346,0.1206,0.141,holm
+K0,B − F   blank scaffold,primary,8B,0.1121,0.0489,0.1759,0.002,holm
+K0,B − D   shuffled values,primary,3B,0.1541,0.0584,0.2494,0.005,holm
+K0,B − D   shuffled values,primary,8B,0.2714,0.1778,0.3694,0.002,holm
+K0,C − A   curated facts,diag,3B,0.1489,0.0761,0.2217,0.001,raw
+K0,C − A   curated facts,diag,8B,0.0886,0.0262,0.1523,0.004,raw
+K0,C − F   blank scaffold,diag,3B,0.0925,0.0218,0.161,0.004,raw
+K0,C − F   blank scaffold,diag,8B,0.0852,0.0239,0.1489,0.006,raw
+K0,D − F   blank scaffold,diag,3B,-0.1113,-0.1973,-0.0224,0.005,raw
+K0,D − F   blank scaffold,diag,8B,-0.1593,-0.2539,-0.0629,0.001,raw
+K0,F − A   blank scaffold,diag,3B,0.0564,0.0141,0.1015,0.006,raw
+K0,F − A   blank scaffold,diag,8B,0.0034,-0.0107,0.0173,0.335,raw
+K2,C − A   curated facts,primary,3B,0.1489,0.0761,0.2217,0.002,holm
+K2,C − A   curated facts,primary,8B,0.0886,0.0262,0.1523,0.004,holm
+K2,G − A   textbook ABCD,primary,3B,-0.0075,-0.0726,0.0563,0.406,holm
+K2,G − A   textbook ABCD,primary,8B,-0.0738,-0.1057,-0.0449,0.002,holm
+K2,G − J   negated ABCD,primary,3B,0.0261,-0.0067,0.0588,0.111,holm
+K2,G − J   negated ABCD,primary,8B,0.0338,0.0088,0.0593,0.002,holm
+K2,I − C   facts + ABCD,diag,3B,-0.0559,-0.1033,-0.0116,0.007,raw
+K2,I − C   facts + ABCD,diag,8B,-0.0404,-0.0597,-0.0247,0.001,raw
+K2,H − A   7-point list,diag,3B,0.0136,-0.0384,0.0682,0.317,raw
+K2,H − A   7-point list,diag,8B,-0.0287,-0.0652,0.0094,0.066,raw

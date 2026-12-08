@@ -1,0 +1,56 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the manuscript below."
+title: "Clinical context beats textbook dermoscopy rules for smartphone skin lesions with frozen vision–language models: a paired, placebo-controlled study"
+type: software
+authors:
+  - family-names: Li
+    given-names: Guoqi
+    affiliation: "School of Reliability and System Engineering, Beihang University, Beijing, China"
+    orcid: "https://orcid.org/0000-0003-4454-3472"
+  - family-names: Zhu
+    given-names: Wenwei
+    affiliation: "Department of Dermatology, First Medical Center of Chinese PLA General Hospital, Beijing, China"
+repository-code: "https://github.com/liguoqi-buaa/derm-k0k2-frozen-vlm"
+license: MIT
+keywords:
+  - vision-language model
+  - skin lesion
+  - clinical metadata
+  - prompt injection
+  - dermoscopy rules
+  - AUROC
+references:
+  - type: article
+    title: "The impact of patient clinical information on automated skin cancer detection"
+    authors:
+      - family-names: Pacheco
+        given-names: Andre G. C.
+      - family-names: Krohling
+        given-names: Renato A.
+    journal: "Computers in Biology and Medicine"
+    volume: 116
+    start: 103545
+    year: 2020
+    doi: "10.1016/j.compbiomed.2019.103545"
+  - type: article
+    title: "PAD-UFES-20: a skin lesion dataset composed of patient data and clinical images collected from smartphones"
+    authors:
+      - family-names: Pacheco
+        given-names: Andre G. C.
+      - family-names: Lima
+        given-names: Gustavo R.
+      - family-names: Salomão
+        given-names: Amanda S.
+      - family-names: Krohling
+        given-names: Breno A.
+      - family-names: Biral
+        given-names: Igor P.
+      - family-names: de Angelo
+        given-names: Gabriel G.
+      # The published author list continues beyond these six; see the article
+      # for the full list (doi:10.1016/j.dib.2020.106221).
+    journal: "Data in Brief"
+    volume: 32
+    start: 106221
+    year: 2020
+    doi: "10.1016/j.dib.2020.106221"

@@ -1,0 +1,59 @@
+{
+  "experiment": "K0_clinical_metadata_injection",
+  "model": "qwen2_5_vl_3b",
+  "arms": [
+    "A_visual",
+    "B_meta_raw",
+    "C_meta_curated",
+    "D_meta_shuf",
+    "E_meta_only",
+    "F_empty_ctx"
+  ],
+  "n_images": 200,
+  "seed": 42,
+  "canvas_side": 756,
+  "prompt_version": "k0_ctx_v1",
+  "max_ctx_tokens": 120,
+  "head": "This is a photograph of a skin lesion taken with a smartphone. ",
+  "head_blank": "No diagnostic image is available (the black frame is empty). ",
+  "tail": " Is the lesion malignant (skin cancer) or benign? Answer: the lesion is",
+  "curated_fields": [
+    "age",
+    "gender",
+    "fitspatrick",
+    "region",
+    "diameter_1",
+    "diameter_2",
+    "skin_cancer_history",
+    "itch",
+    "grew",
+    "hurt",
+    "changed",
+    "bleed",
+    "elevation"
+  ],
+  "extra_fields": [
+    "cancer_history",
+    "smoke",
+    "drink",
+    "pesticide",
+    "has_piped_water",
+    "has_sewage_system",
+    "background_father",
+    "background_mother"
+  ],
+  "barred_fields": [
+    "biopsed",
+    "diagnostic",
+    "img_id",
+    "lesion_id",
+    "patient_id"
+  ],
+  "empty_ctx": "same CURATED scaffold, all values 'not reported', real image",
+  "empty_ctx_text": "age not reported. gender not reported. fitspatrick not reported. region not reported. skin cancer history not reported. itch not reported. grew not reported. hurt not reported. changed not reported. bleed not reported. elevation not reported.",
+  "empty_ctx_tokens": 47,
+  "shuffle": "deterministic derangement, seed+9001",
+  "csv": "results_qwen2_5_vl_3b_20261126_150136.csv",
+  "elapsed_s": 203.4,
+  "created_at": "2026-11-26T15:05:04"
+}
