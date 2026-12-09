@@ -1,0 +1,434 @@
+{
+ "K0|internvl3_5_8b": {
+  "auroc": {
+   "A_visual": 0.6288060897435898,
+   "B_meta_raw": 0.8328826121794872,
+   "C_meta_curated": 0.8080929487179487,
+   "D_meta_shuf": 0.5666065705128205,
+   "E_meta_only": 0.8299278846153846,
+   "F_empty_ctx": 0.6084735576923077
+  },
+  "contrasts": {
+   "B_meta_raw−A_visual": {
+    "est": 0.20407652243589747,
+    "lo": 0.12735611931806068,
+    "hi": 0.2786640952884931,
+    "p_raw": 0.0,
+    "p_holm": 0.0,
+    "fam": "primary"
+   },
+   "B_meta_raw−D_meta_shuf": {
+    "est": 0.26627604166666674,
+    "lo": 0.16244264163258432,
+    "hi": 0.362442997518212,
+    "p_raw": 0.0,
+    "p_holm": 0.0,
+    "fam": "primary"
+   },
+   "B_meta_raw−F_empty_ctx": {
+    "est": 0.22440905448717952,
+    "lo": 0.1515409395292208,
+    "hi": 0.2997768106194564,
+    "p_raw": 0.0,
+    "p_holm": 0.0,
+    "fam": "primary"
+   },
+   "C_meta_curated−A_visual": {
+    "est": 0.17928685897435892,
+    "lo": 0.10229963892821199,
+    "hi": 0.2544595903746614,
+    "p_raw": 0.0,
+    "p_holm": null,
+    "fam": "diagnostic"
+   },
+   "C_meta_curated−F_empty_ctx": {
+    "est": 0.19961939102564097,
+    "lo": 0.12480901265198283,
+    "hi": 0.27698414978282193,
+    "p_raw": 0.0,
+    "p_holm": null,
+    "fam": "diagnostic"
+   },
+   "D_meta_shuf−F_empty_ctx": {
+    "est": -0.041866987179487225,
+    "lo": -0.139541339171178,
+    "hi": 0.06327158750244795,
+    "p_raw": 0.435,
+    "p_holm": null,
+    "fam": "diagnostic"
+   },
+   "F_empty_ctx−A_visual": {
+    "est": -0.02033253205128205,
+    "lo": -0.05983098159755948,
+    "hi": 0.018917467916321713,
+    "p_raw": 0.302,
+    "p_holm": null,
+    "fam": "diagnostic"
+   }
+  }
+ },
+ "K0|qwen3_vl_8b": {
+  "auroc": {
+   "A_visual": 0.7353766025641025,
+   "B_meta_raw": 0.8509114583333334,
+   "C_meta_curated": 0.8240184294871795,
+   "D_meta_shuf": 0.5795272435897436,
+   "E_meta_only": 0.8116486378205128,
+   "F_empty_ctx": 0.7387820512820513
+  },
+  "contrasts": {
+   "B_meta_raw−A_visual": {
+    "est": 0.11553485576923084,
+    "lo": 0.0501175470188075,
+    "hi": 0.1849240479899779,
+    "p_raw": 0.001,
+    "p_holm": 0.002,
+    "fam": "primary"
+   },
+   "B_meta_raw−D_meta_shuf": {
+    "est": 0.27138421474358976,
+    "lo": 0.16684382758153546,
+    "hi": 0.3683752154785314,
+    "p_raw": 0.0,
+    "p_holm": 0.0,
+    "fam": "primary"
+   },
+   "B_meta_raw−F_empty_ctx": {
+    "est": 0.11212940705128205,
+    "lo": 0.047261228451455854,
+    "hi": 0.18106172488591454,
+    "p_raw": 0.001,
+    "p_holm": 0.002,
+    "fam": "primary"
+   },
+   "C_meta_curated−A_visual": {
+    "est": 0.08864182692307698,
+    "lo": 0.023249705741506192,
+    "hi": 0.15585026486243622,
+    "p_raw": 0.012,
+    "p_holm": null,
+    "fam": "diagnostic"
+   },
+   "C_meta_curated−F_empty_ctx": {
+    "est": 0.0852363782051282,
+    "lo": 0.01920268107242897,
+    "hi": 0.15384494812848448,
+    "p_raw": 0.011,
+    "p_holm": null,
+    "fam": "diagnostic"
+   },
+   "D_meta_shuf−F_empty_ctx": {
+    "est": -0.1592548076923077,
+    "lo": -0.24872045272435894,
+    "hi": -0.061138412765863764,
+    "p_raw": 0.002,
+    "p_holm": null,
+    "fam": "diagnostic"
+   },
+   "F_empty_ctx−A_visual": {
+    "est": 0.003405448717948789,
+    "lo": -0.01099159470066476,
+    "hi": 0.01790437330178033,
+    "p_raw": 0.659,
+    "p_holm": null,
+    "fam": "diagnostic"
+   }
+  }
+ },
+ "K0|qwen2_5_vl_3b": {
+  "auroc": {
+   "A_visual": 0.5968048878205128,
+   "B_meta_raw": 0.6960637019230769,
+   "C_meta_curated": 0.7457431891025641,
+   "D_meta_shuf": 0.5419671474358975,
+   "E_meta_only": 0.5926482371794872,
+   "F_empty_ctx": 0.6532451923076923
+  },
+  "contrasts": {
+   "B_meta_raw−A_visual": {
+    "est": 0.0992588141025641,
+    "lo": 0.020951482948251755,
+    "hi": 0.1831493190432639,
+    "p_raw": 0.014,
+    "p_holm": 0.028,
+    "fam": "primary"
+   },
+   "B_meta_raw−D_meta_shuf": {
+    "est": 0.1540965544871794,
+    "lo": 0.0545643257302921,
+    "hi": 0.2448781897124441,
+    "p_raw": 0.001,
+    "p_holm": 0.003,
+    "fam": "primary"
+   },
+   "B_meta_raw−F_empty_ctx": {
+    "est": 0.04281850961538458,
+    "lo": -0.03713478465663384,
+    "hi": 0.1219095998966363,
+    "p_raw": 0.281,
+    "p_holm": 0.281,
+    "fam": "primary"
+   },
+   "C_meta_curated−A_visual": {
+    "est": 0.14893830128205132,
+    "lo": 0.07703179111184727,
+    "hi": 0.2267168014733804,
+    "p_raw": 0.0,
+    "p_holm": null,
+    "fam": "diagnostic"
+   },
+   "C_meta_curated−F_empty_ctx": {
+    "est": 0.0924979967948718,
+    "lo": 0.020139924004107825,
+    "hi": 0.16848645163633708,
+    "p_raw": 0.012,
+    "p_holm": null,
+    "fam": "diagnostic"
+   },
+   "D_meta_shuf−F_empty_ctx": {
+    "est": -0.11127804487179482,
+    "lo": -0.1933159452904661,
+    "hi": -0.022419136313591385,
+    "p_raw": 0.017,
+    "p_holm": null,
+    "fam": "diagnostic"
+   },
+   "F_empty_ctx−A_visual": {
+    "est": 0.056440304487179516,
+    "lo": 0.012352570286480527,
+    "hi": 0.10141885788839827,
+    "p_raw": 0.013,
+    "p_holm": null,
+    "fam": "diagnostic"
+   }
+  }
+ },
+ "K2|internvl3_5_8b": {
+  "auroc": {
+   "A_visual": 0.6288060897435898,
+   "C_meta_curated": 0.8080929487179487,
+   "G_book_abcd": 0.606620592948718,
+   "H_book_7point": 0.5858373397435898,
+   "I_meta_abcd": 0.7762419871794872,
+   "J_rules_inv": 0.6232471955128205
+  },
+  "contrasts": {
+   "C_meta_curated−A_visual": {
+    "est": 0.17928685897435892,
+    "lo": 0.10229963892821199,
+    "hi": 0.2544595903746614,
+    "p_raw": 0.0,
+    "p_holm": 0.0,
+    "fam": "primary"
+   },
+   "G_book_abcd−A_visual": {
+    "est": -0.022185496794871806,
+    "lo": -0.10283435215259783,
+    "hi": 0.054317499773387,
+    "p_raw": 0.613,
+    "p_holm": 1.0,
+    "fam": "primary"
+   },
+   "G_book_abcd−J_rules_inv": {
+    "est": -0.016626602564102533,
+    "lo": -0.0712293796725421,
+    "hi": 0.04144909814632689,
+    "p_raw": 0.602,
+    "p_holm": 1.0,
+    "fam": "primary"
+   },
+   "I_meta_abcd−C_meta_curated": {
+    "est": -0.03185096153846145,
+    "lo": -0.06356366206213213,
+    "hi": -0.0008528550544523787,
+    "p_raw": 0.04,
+    "p_holm": null,
+    "fam": "diagnostic"
+   },
+   "I_meta_abcd−G_book_abcd": {
+    "est": 0.16962139423076927,
+    "lo": 0.0886963316619377,
+    "hi": 0.2519416213123922,
+    "p_raw": 0.0,
+    "p_holm": null,
+    "fam": "diagnostic"
+   },
+   "C_meta_curated−G_book_abcd": {
+    "est": 0.20147235576923073,
+    "lo": 0.11465020849736518,
+    "hi": 0.2871929824561402,
+    "p_raw": 0.0,
+    "p_holm": null,
+    "fam": "diagnostic"
+   },
+   "H_book_7point−A_visual": {
+    "est": -0.04296875,
+    "lo": -0.11233018504532873,
+    "hi": 0.0281462041338273,
+    "p_raw": 0.249,
+    "p_holm": null,
+    "fam": "diagnostic"
+   },
+   "C_meta_curated−J_rules_inv": {
+    "est": 0.1848457532051282,
+    "lo": 0.10184415902527759,
+    "hi": 0.2681348495920106,
+    "p_raw": 0.0,
+    "p_holm": null,
+    "fam": "diagnostic"
+   }
+  }
+ },
+ "K2|qwen3_vl_8b": {
+  "auroc": {
+   "A_visual": 0.7353766025641025,
+   "C_meta_curated": 0.8240184294871795,
+   "G_book_abcd": 0.6615584935897436,
+   "H_book_7point": 0.7066306089743589,
+   "I_meta_abcd": 0.7836037660256411,
+   "J_rules_inv": 0.627754407051282
+  },
+  "contrasts": {
+   "C_meta_curated−A_visual": {
+    "est": 0.08864182692307698,
+    "lo": 0.023249705741506192,
+    "hi": 0.15585026486243622,
+    "p_raw": 0.012,
+    "p_holm": 0.016,
+    "fam": "primary"
+   },
+   "G_book_abcd−A_visual": {
+    "est": -0.07381810897435892,
+    "lo": -0.10673800682456853,
+    "hi": -0.04396505002193216,
+    "p_raw": 0.0,
+    "p_holm": 0.0,
+    "fam": "primary"
+   },
+   "G_book_abcd−J_rules_inv": {
+    "est": 0.033804086538461564,
+    "lo": 0.010374942804031635,
+    "hi": 0.05867848800687852,
+    "p_raw": 0.008,
+    "p_holm": 0.016,
+    "fam": "primary"
+   },
+   "I_meta_abcd−C_meta_curated": {
+    "est": -0.040414663461538436,
+    "lo": -0.05881261420985688,
+    "hi": -0.02459758954562333,
+    "p_raw": 0.0,
+    "p_holm": null,
+    "fam": "diagnostic"
+   },
+   "I_meta_abcd−G_book_abcd": {
+    "est": 0.12204527243589747,
+    "lo": 0.05074378602907476,
+    "hi": 0.19380261247409034,
+    "p_raw": 0.0,
+    "p_holm": null,
+    "fam": "diagnostic"
+   },
+   "C_meta_curated−G_book_abcd": {
+    "est": 0.1624599358974359,
+    "lo": 0.09299381926683714,
+    "hi": 0.2313267285087553,
+    "p_raw": 0.0,
+    "p_holm": null,
+    "fam": "diagnostic"
+   },
+   "H_book_7point−A_visual": {
+    "est": -0.028745993589743613,
+    "lo": -0.06367946147027621,
+    "hi": 0.006720628643904507,
+    "p_raw": 0.124,
+    "p_holm": null,
+    "fam": "diagnostic"
+   },
+   "C_meta_curated−J_rules_inv": {
+    "est": 0.19626402243589747,
+    "lo": 0.12600308277149316,
+    "hi": 0.2693751980105159,
+    "p_raw": 0.0,
+    "p_holm": null,
+    "fam": "diagnostic"
+   }
+  }
+ },
+ "K2|qwen2_5_vl_3b": {
+  "auroc": {
+   "A_visual": 0.5968048878205128,
+   "C_meta_curated": 0.7457431891025641,
+   "G_book_abcd": 0.5893429487179487,
+   "H_book_7point": 0.6104266826923077,
+   "I_meta_abcd": 0.6898036858974359,
+   "J_rules_inv": 0.5632512019230769
+  },
+  "contrasts": {
+   "C_meta_curated−A_visual": {
+    "est": 0.14893830128205132,
+    "lo": 0.07703179111184727,
+    "hi": 0.2267168014733804,
+    "p_raw": 0.0,
+    "p_holm": 0.0,
+    "fam": "primary"
+   },
+   "G_book_abcd−A_visual": {
+    "est": -0.007461939102564097,
+    "lo": -0.06850780621277965,
+    "hi": 0.05626370137013704,
+    "p_raw": 0.844,
+    "p_holm": 0.844,
+    "fam": "primary"
+   },
+   "G_book_abcd−J_rules_inv": {
+    "est": 0.026091746794871806,
+    "lo": -0.005383199610283607,
+    "hi": 0.058547754126089833,
+    "p_raw": 0.1,
+    "p_holm": 0.2,
+    "fam": "primary"
+   },
+   "I_meta_abcd−C_meta_curated": {
+    "est": -0.055939503205128194,
+    "lo": -0.10109716471815998,
+    "hi": -0.009898096016948165,
+    "p_raw": 0.013,
+    "p_holm": null,
+    "fam": "diagnostic"
+   },
+   "I_meta_abcd−G_book_abcd": {
+    "est": 0.10046073717948723,
+    "lo": 0.010767811778634595,
+    "hi": 0.1869995921693616,
+    "p_raw": 0.026,
+    "p_holm": null,
+    "fam": "diagnostic"
+   },
+   "C_meta_curated−G_book_abcd": {
+    "est": 0.15640024038461542,
+    "lo": 0.08087777491657609,
+    "hi": 0.22944515701570156,
+    "p_raw": 0.0,
+    "p_holm": null,
+    "fam": "diagnostic"
+   },
+   "H_book_7point−A_visual": {
+    "est": 0.013621794871794934,
+    "lo": -0.03623380936962091,
+    "hi": 0.0682409509258248,
+    "p_raw": 0.596,
+    "p_holm": null,
+    "fam": "diagnostic"
+   },
+   "C_meta_curated−J_rules_inv": {
+    "est": 0.18249198717948723,
+    "lo": 0.10480423042304225,
+    "hi": 0.25746568122661895,
+    "p_raw": 0.0,
+    "p_holm": null,
+    "fam": "diagnostic"
+   }
+  }
+ }
+}

@@ -1,0 +1,43 @@
+panel,contrast,kind,model,est,lo,hi,p,p_raw
+K0,B − A   raw facts,primary,InternVL3.5-8B,0.2041,0.1274,0.2787,0.0000,0.0000
+K0,B − A   raw facts,primary,Qwen3-VL-8B,0.1155,0.0501,0.1849,0.0020,0.0010
+K0,B − A   raw facts,primary,Qwen2.5-VL-3B,0.0993,0.0210,0.1831,0.0280,0.0140
+K0,B − F   raw vs blank,primary,InternVL3.5-8B,0.2244,0.1515,0.2998,0.0000,0.0000
+K0,B − F   raw vs blank,primary,Qwen3-VL-8B,0.1121,0.0473,0.1811,0.0020,0.0010
+K0,B − F   raw vs blank,primary,Qwen2.5-VL-3B,0.0428,-0.0371,0.1219,0.2810,0.2810
+K0,B − D   real vs shuffled,primary,InternVL3.5-8B,0.2663,0.1624,0.3624,0.0000,0.0000
+K0,B − D   real vs shuffled,primary,Qwen3-VL-8B,0.2714,0.1668,0.3684,0.0000,0.0000
+K0,B − D   real vs shuffled,primary,Qwen2.5-VL-3B,0.1541,0.0546,0.2449,0.0030,0.0010
+K0,C − F   curated vs blank,diagnostic,InternVL3.5-8B,0.1996,0.1248,0.2770,0.0000,0.0000
+K0,C − F   curated vs blank,diagnostic,Qwen3-VL-8B,0.0852,0.0192,0.1538,0.0110,0.0110
+K0,C − F   curated vs blank,diagnostic,Qwen2.5-VL-3B,0.0925,0.0201,0.1685,0.0120,0.0120
+K0,D − F   shuffled vs blank,diagnostic,InternVL3.5-8B,-0.0419,-0.1395,0.0633,0.4350,0.4350
+K0,D − F   shuffled vs blank,diagnostic,Qwen3-VL-8B,-0.1593,-0.2487,-0.0611,0.0020,0.0020
+K0,D − F   shuffled vs blank,diagnostic,Qwen2.5-VL-3B,-0.1113,-0.1933,-0.0224,0.0170,0.0170
+K0,F − A   blank vs image,diagnostic,InternVL3.5-8B,-0.0203,-0.0598,0.0189,0.3020,0.3020
+K0,F − A   blank vs image,diagnostic,Qwen3-VL-8B,0.0034,-0.0110,0.0179,0.6590,0.6590
+K0,F − A   blank vs image,diagnostic,Qwen2.5-VL-3B,0.0564,0.0124,0.1014,0.0130,0.0130
+K2,C − A   curated facts,primary,InternVL3.5-8B,0.1793,0.1023,0.2545,0.0000,0.0000
+K2,C − A   curated facts,primary,Qwen3-VL-8B,0.0886,0.0232,0.1559,0.0160,0.0120
+K2,C − A   curated facts,primary,Qwen2.5-VL-3B,0.1489,0.0770,0.2267,0.0000,0.0000
+K2,G − A   textbook ABCD,primary,InternVL3.5-8B,-0.0222,-0.1028,0.0543,1.0000,0.6130
+K2,G − A   textbook ABCD,primary,Qwen3-VL-8B,-0.0738,-0.1067,-0.0440,0.0000,0.0000
+K2,G − A   textbook ABCD,primary,Qwen2.5-VL-3B,-0.0075,-0.0685,0.0563,0.8440,0.8440
+K2,G − J   ABCD vs negated,primary,InternVL3.5-8B,-0.0166,-0.0712,0.0414,1.0000,0.6020
+K2,G − J   ABCD vs negated,primary,Qwen3-VL-8B,0.0338,0.0104,0.0587,0.0160,0.0080
+K2,G − J   ABCD vs negated,primary,Qwen2.5-VL-3B,0.0261,-0.0054,0.0585,0.2000,0.1000
+K2,I − C   ABCD on facts,diagnostic,InternVL3.5-8B,-0.0319,-0.0636,-0.0009,0.0400,0.0400
+K2,I − C   ABCD on facts,diagnostic,Qwen3-VL-8B,-0.0404,-0.0588,-0.0246,0.0000,0.0000
+K2,I − C   ABCD on facts,diagnostic,Qwen2.5-VL-3B,-0.0559,-0.1011,-0.0099,0.0130,0.0130
+K2,H − A   7-point list,diagnostic,InternVL3.5-8B,-0.0430,-0.1123,0.0281,0.2490,0.2490
+K2,H − A   7-point list,diagnostic,Qwen3-VL-8B,-0.0287,-0.0637,0.0067,0.1240,0.1240
+K2,H − A   7-point list,diagnostic,Qwen2.5-VL-3B,0.0136,-0.0362,0.0682,0.5960,0.5960
+K2,I − G   facts+ABCD vs ABCD,diagnostic,InternVL3.5-8B,0.1696,0.0887,0.2519,0.0000,0.0000
+K2,I − G   facts+ABCD vs ABCD,diagnostic,Qwen3-VL-8B,0.1220,0.0507,0.1938,0.0000,0.0000
+K2,I − G   facts+ABCD vs ABCD,diagnostic,Qwen2.5-VL-3B,0.1005,0.0108,0.1870,0.0260,0.0260
+K2,C − G   facts vs ABCD,diagnostic,InternVL3.5-8B,0.2015,0.1147,0.2872,0.0000,0.0000
+K2,C − G   facts vs ABCD,diagnostic,Qwen3-VL-8B,0.1625,0.0930,0.2313,0.0000,0.0000
+K2,C − G   facts vs ABCD,diagnostic,Qwen2.5-VL-3B,0.1564,0.0809,0.2294,0.0000,0.0000
+K2,C − J   facts vs negated,diagnostic,InternVL3.5-8B,0.1848,0.1018,0.2681,0.0000,0.0000
+K2,C − J   facts vs negated,diagnostic,Qwen3-VL-8B,0.1963,0.1260,0.2694,0.0000,0.0000
+K2,C − J   facts vs negated,diagnostic,Qwen2.5-VL-3B,0.1825,0.1048,0.2575,0.0000,0.0000

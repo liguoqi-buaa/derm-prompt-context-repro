@@ -13,15 +13,15 @@ Two questions, both with the model and the scoring path held frozen:
 
 ## Headline results
 
-| | 3B (Qwen2.5-VL-3B) | 8B (Qwen3-VL-8B) |
-|---|---|---|
-| Image only | 0.5968 | 0.7354 |
-| Curated clinical facts | **0.7457** | 0.8240 |
-| Raw clinical facts | 0.6961 | **0.8509** |
-| Textbook ABCD | 0.5893 | 0.6616 |
-| Curated facts + ABCD | 0.6898 | 0.7836 |
+| | InternVL3.5-8B | Qwen3-VL-8B | Qwen2.5-VL-3B |
+|---|---|---|---|
+| Image only | 0.6288 | 0.7354 | 0.5968 |
+| Curated clinical facts | 0.8081 | 0.8240 | **0.7457** |
+| Raw clinical facts | **0.8329** | **0.8509** | 0.6961 |
+| Textbook ABCD | 0.6066 | 0.6616 | 0.5893 |
+| Curated facts + ABCD | 0.7762 | 0.7836 | 0.6898 |
 
-All values are AUROC on the same 200 images (200 patients, 104 malignant). Bold marks the highest clinical-text arm in each column: curated facts in 3B, raw facts in 8B. The two models disagree on which field set is better, and the manuscript reports that disagreement rather than smoothing it. Textbook rules did not improve discrimination over image-only in either model, and appending them to clinical facts reduced AUROC in both.
+All values are AUROC on the same 200 images (200 patients, 104 malignant). Bold marks the highest clinical-text arm in each column: raw facts in both 8B models, curated facts in the 3B model. The models disagree on which field set is better; the manuscript reports that disagreement rather than smoothing it. Textbook rules did not improve discrimination over image-only in any model, and appending them to clinical facts reduced AUROC in all three.
 
 ## Repository layout
 
@@ -34,9 +34,13 @@ code/
   derm_k2_score.py      K2 scoring: six arms x two models
   derm_k2_stats.py      K2 paired bootstrap contrasts and Holm correction
 results/
-  K0/                   per-case scores, statistics JSON, run metadata
-  K2/                   per-case scores, statistics JSON, run metadata
-  fig2_forest.csv       figure data for the forest plot
+  K0/, K2/              Qwen per-case scores, statistics JSON, run metadata
+  K0_int/, K2_int/      InternVL3.5-8B replication, same layout
+  cross_family_stats.json   AUROC and all contrasts, per model, with Holm p
+  fig2_forest_3models.csv   figure data for the three-model forest plot
+supplementary/
+  DERM_K0K2_补充材料_2026-12-09.md   arm-level AUROC tables (S1, S2) and the
+                                     cross-family comparability note
 splits/
   dev.csv, test.csv     patient-level split used in the manuscript
 figures/
@@ -103,6 +107,14 @@ python code/derm_k0_score.py --model qwen2_5_vl_3b
 python code/derm_k0_score.py --model qwen3_vl_8b
 python code/derm_k2_score.py --model qwen2_5_vl_3b
 python code/derm_k2_score.py --model qwen3_vl_8b
+python code/derm_k0_score.py --model internvl3_5_8b
+python code/derm_k2_score.py --model internvl3_5_8b
+```
+
+Cross-family consistency check over the archived scores (no GPU needed):
+
+```bash
+python code/cross_family_check.py results
 ```
 
 ## Statistical design
@@ -115,7 +127,10 @@ python code/derm_k2_score.py --model qwen3_vl_8b
 
 ## Known limitations
 
-- One public dataset, 200 test images, two checkpoints from a single model family.
+- One public dataset and 200 test images, with three checkpoints that span two families but also share a
+  tokenizer lineage: `malignant` and `benign` are the same single token ids in all three, so this is a
+  replication across architectures and training recipes rather than across answer representations.
+- Visual budgets are not equal: 729 tokens for the Qwen pair, 1024 for InternVL3.5-8B.
 - Arms C and D are not token-matched: shuffling values changes the injected token count in 150 of 200 cases. Length and content are therefore not fully separable by design; the residual length effect is bounded by the empty-scaffolding arm F rather than by C against D.
 - Rule text was written by the study team from published descriptions and was not checked line by line against the original dermoscopy instruments.
 - Constrained logit scoring yields no explanations.
