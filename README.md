@@ -38,6 +38,9 @@ results/
   K0_int/, K2_int/      InternVL3.5-8B replication, same layout
   cross_family_stats.json   AUROC and all contrasts, per model, with Holm p
   fig2_forest_3models.csv   figure data for the three-model forest plot
+  K0_smol/, K2_smol/    SmolVLM2-2.2B attempt: a third tokenizer family (49,152
+                        vocab) that failed to support the effect, kept because
+                        the failure is informative and is reported in §4.4
 supplementary/
   DERM_K0K2_补充材料_2026-12-09.md   arm-level AUROC tables (S1, S2) and the
                                      cross-family comparability note
@@ -130,7 +133,10 @@ python code/cross_family_check.py results
 - One public dataset and 200 test images, with three checkpoints that span two families but also share a
   tokenizer lineage: `malignant` and `benign` are the same single token ids in all three, so this is a
   replication across architectures and training recipes rather than across answer representations.
-- Visual budgets are not equal: 729 tokens for the Qwen pair, 1024 for InternVL3.5-8B.
+- Visual budgets are not equal: 729 tokens for the Qwen pair, 1024 for InternVL3.5-8B, 1377 for SmolVLM2.
+- A fourth checkpoint from an unrelated tokenizer family (SmolVLM2-2.2B) was attempted and is archived here
+  but excluded from the main analysis: every arm carrying clinical values fell below image-only
+  (0.7205 to 0.4901-0.5802), and curated facts lowered AUROC by -0.2228. See §4.4.
 - Arms C and D are not token-matched: shuffling values changes the injected token count in 150 of 200 cases. Length and content are therefore not fully separable by design; the residual length effect is bounded by the empty-scaffolding arm F rather than by C against D.
 - Rule text was written by the study team from published descriptions and was not checked line by line against the original dermoscopy instruments.
 - Constrained logit scoring yields no explanations.
