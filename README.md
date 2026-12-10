@@ -42,7 +42,7 @@ results/
                         vocab) that failed to support the effect, kept because
                         the failure is informative and is reported in §4.4
 supplementary/
-  DERM_K0K2_补充材料_2026-12-09.md   arm-level AUROC tables (S1, S2) and the
+  supplementary_material.md   arm-level AUROC tables (S1, S2) and the
                                      cross-family comparability note
 splits/
   dev.csv, test.csv     patient-level split (test.csv is the FULL 1,627-row
@@ -53,8 +53,8 @@ splits/
 figures/
   fig1_design.pdf       study design (vector)
   fig2_forest.pdf       paired AUROC contrasts (vector)
-prompts/
-  (prompt text is recorded verbatim in each run_meta_*.json)
+(prompt text is not stored as separate files; it is recorded verbatim in each
+ run_meta_*.json)
 ```
 
 Each `run_meta_*.json` records the exact prompt head, tail, arm-specific texts, field lists, token caps, seed, canvas size, and prompt version. Between them the two `run_meta` files and the two `*_stats` files contain everything needed to reconstruct any reported number.
