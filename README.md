@@ -1,4 +1,4 @@
-# Clinical context beats textbook dermoscopy rules for smartphone skin lesions with frozen vision–language models
+# Clinical facts help but textbook rules do not: prompt-level context in frozen vision–language models for smartphone skin lesions
 
 Data, code, and results for the paired, placebo-controlled study of prompt-level clinical-fact injection into frozen vision–language models (VLMs) for smartphone skin-lesion triage.
 
@@ -45,7 +45,11 @@ supplementary/
   DERM_K0K2_补充材料_2026-12-09.md   arm-level AUROC tables (S1, S2) and the
                                      cross-family comparability note
 splits/
-  dev.csv, test.csv     patient-level split used in the manuscript
+  dev.csv, test.csv     patient-level split (test.csv is the FULL 1,627-row
+                        test split, not the 200-image subset used in the
+                        manuscript; the 200 are drawn deterministically from it
+                        by derm_common.read_split(seed=42, n=200, balanced=True),
+                        so the subset is reproduced from the seed alone)
 figures/
   fig1_design.pdf       study design (vector)
   fig2_forest.pdf       paired AUROC contrasts (vector)
@@ -54,6 +58,15 @@ prompts/
 ```
 
 Each `run_meta_*.json` records the exact prompt head, tail, arm-specific texts, field lists, token caps, seed, canvas size, and prompt version. Between them the two `run_meta` files and the two `*_stats` files contain everything needed to reconstruct any reported number.
+
+## Getting the package
+
+```bash
+git clone https://github.com/liguoqi-buaa/derm-prompt-context-repro.git
+cd derm-prompt-context-repro
+```
+
+The archive accompanying the submitted manuscript corresponds to tag `v1.0.0`.
 
 ## Data
 
@@ -92,6 +105,24 @@ pip install -r requirements.txt
 
 Model inference additionally requires a GPU with enough memory for the 3B and 8B checkpoints. The reported runs used a single RTX 4090. Scoring is deterministic given the seed and the input image hashes recorded in each results CSV.
 
+## Independent reproduction
+
+On 2026-12-10 the full pipeline was re-run on a second machine from this package
+alone. All 7200 case-level probabilities matched the archived values within 1e-6
+and all 36 arm-level AUROC values were identical to four decimals, including the
+shuffled-context arm. Raw log and report: `reproduction/`.
+
+## Reproduction time
+
+A full rerun of both experiments for all three models (7,200 forward passes on
+200 images x 6 arms x 6 runs) took **1,410 s (23.5 min)** on a single RTX 4090 D
+with the versions listed above, including six model loads. Per-run times were
+210-254 s. GPU utilisation fluctuated between 4% and 100% during a run, and the
+8B models were only 19% slower than the 3B model, so the pipeline is limited by
+image decoding and canvas construction rather than by matrix throughput; a
+larger GPU should be expected to give 10-25%, not a multiple. See
+`reproduction/reproduction_report_zh.md` for the full timing table.
+
 ## Reproducing the reported numbers
 
 From the per-case scores, statistics can be recomputed without re-running inference:
@@ -103,9 +134,15 @@ python code/derm_k2_stats.py --csv results/K2/results_qwen2_5_vl_3b_20261126_155
 python code/derm_k2_stats.py --csv results/K2/results_qwen3_vl_8b_20261126_155334.csv
 ```
 
-Re-running inference from scratch (requires the dataset and model weights):
+Re-running inference from scratch (requires the dataset and model weights).
+Set the paths first, then run each experiment:
 
 ```bash
+export PAD_UFES_ROOT=/path/to/pad-ufes-data      # holds raw/PAD-UFES-20/
+export PAD_UFES_SPLIT=$PWD/splits/test.csv
+export DERM_OUT=$PWD/outputs
+export DERM_MODELS=/path/to/local/model/dir      # or leave unset to use the HF cache
+
 python code/derm_k0_score.py --model qwen2_5_vl_3b
 python code/derm_k0_score.py --model qwen3_vl_8b
 python code/derm_k2_score.py --model qwen2_5_vl_3b
@@ -145,6 +182,8 @@ python code/cross_family_check.py results
 ## Licence
 
 Code is released under the MIT Licence (see `LICENSE`). Use of the derived numerical results is unrestricted; please cite the manuscript.
+
+The MIT Licence covers the code in this repository. The two files under `splits/` are derived from PAD-UFES-20 and carry the same terms as the source dataset (CC BY 4.0, doi:10.17632/zr7vgbcyr2.1); they are included so that the reported numbers can be reproduced without redistributing any images.
 
 ## Citation
 

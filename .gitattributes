@@ -1,0 +1,17 @@
+# Keep line endings POSIX for anything executed or parsed on Linux.
+# Without this, a Windows clone with core.autocrlf=true commits CRLF into the
+# Python and shell files, and the scripts then fail on the target Linux machine.
+* text=auto eol=lf
+
+*.py    text eol=lf
+*.sh    text eol=lf
+*.md    text eol=lf
+*.cff   text eol=lf
+*.json  text eol=lf
+*.csv   text eol=lf
+*.log   text eol=lf
+*.txt   text eol=lf
+
+# Binary assets must never be touched
+*.pdf   binary
+*.png   binary

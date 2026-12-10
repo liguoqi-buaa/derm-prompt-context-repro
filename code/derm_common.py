@@ -136,7 +136,8 @@ def box_hsv(pil):
     return _map_box_back(bbox_from_mask(m > 0), scale, pil.width, pil.height)
 
 
-MASK_DIR = os.path.join(ROOT, "data/masks/lesion_masks")
+MASK_DIR = os.environ.get("DERM_MASK_DIR",
+                      os.path.join(PAD_UFES_ROOT, "masks", "lesion_masks"))
 
 
 def mask_path(img_id):

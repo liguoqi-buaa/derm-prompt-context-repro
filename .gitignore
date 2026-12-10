@@ -10,6 +10,8 @@ envs/
 data/
 outputs/
 *.log
+# ...but the reproduction log is evidence and is cited by README
+!reproduction/run_20261210.log
 
 # OS
 .DS_Store

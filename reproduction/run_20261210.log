@@ -1,0 +1,190 @@
+START 2026-12-10T16:58:44+08:00
+--- k0 qwen2_5_vl_3b begin 2026-12-10T16:58:44+08:00
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.38it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.48it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.47it/s]
+[qwen2_5_vl_3b] proc=slow canvas=756x756 budget_px=571536 cell=28
+  10/200 images, 60 scores, 11s
+  20/200 images, 120 scores, 21s
+  30/200 images, 180 scores, 31s
+  40/200 images, 240 scores, 41s
+  50/200 images, 300 scores, 51s
+  60/200 images, 360 scores, 62s
+  70/200 images, 420 scores, 72s
+  80/200 images, 480 scores, 82s
+  90/200 images, 540 scores, 92s
+  100/200 images, 600 scores, 102s
+  110/200 images, 660 scores, 112s
+  120/200 images, 720 scores, 123s
+  130/200 images, 780 scores, 133s
+  140/200 images, 840 scores, 143s
+  150/200 images, 900 scores, 153s
+  160/200 images, 960 scores, 163s
+  170/200 images, 1020 scores, 174s
+  180/200 images, 1080 scores, 184s
+  190/200 images, 1140 scores, 194s
+  200/200 images, 1200 scores, 204s
+  -> $PKG/full/k0/K0/run_meta_qwen2_5_vl_3b_20261210_165845.json
+DONE $PKG/full/k0/K0/results_qwen2_5_vl_3b_20261210_165845.csv
+--- k0 qwen2_5_vl_3b end 2026-12-10T17:02:14+08:00 elapsed 210s
+--- k2 qwen2_5_vl_3b begin 2026-12-10T17:02:14+08:00
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.38it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.48it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.46it/s]
+[qwen2_5_vl_3b] proc=slow canvas=756x756 budget_px=571536 cell=28
+  10/200 images, 11s
+  20/200 images, 21s
+  30/200 images, 31s
+  40/200 images, 42s
+  50/200 images, 52s
+  60/200 images, 62s
+  70/200 images, 72s
+  80/200 images, 82s
+  90/200 images, 93s
+  100/200 images, 103s
+  110/200 images, 113s
+  120/200 images, 123s
+  130/200 images, 133s
+  140/200 images, 144s
+  150/200 images, 154s
+  160/200 images, 164s
+  170/200 images, 174s
+  180/200 images, 185s
+  190/200 images, 195s
+  200/200 images, 205s
+  -> $PKG/full/k2/K2/run_meta_qwen2_5_vl_3b_20261210_170215.json
+DONE $PKG/full/k2/K2/results_qwen2_5_vl_3b_20261210_170215.csv
+--- k2 qwen2_5_vl_3b end 2026-12-10T17:05:45+08:00 elapsed 211s
+--- k0 qwen3_vl_8b begin 2026-12-10T17:05:45+08:00
+
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|██▌       | 1/4 [00:03<00:10,  3.54s/it]
+Loading checkpoint shards:  50%|█████     | 2/4 [00:07<00:07,  3.54s/it]
+Loading checkpoint shards:  75%|███████▌  | 3/4 [00:10<00:03,  3.57s/it]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:12<00:00,  2.97s/it]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:12<00:00,  3.19s/it]
+[qwen3_vl_8b] proc=slow canvas=864x864 budget_px=746496 cell=32
+  10/200 images, 60 scores, 12s
+  20/200 images, 120 scores, 24s
+  30/200 images, 180 scores, 36s
+  40/200 images, 240 scores, 48s
+  50/200 images, 300 scores, 60s
+  60/200 images, 360 scores, 71s
+  70/200 images, 420 scores, 83s
+  80/200 images, 480 scores, 95s
+  90/200 images, 540 scores, 107s
+  100/200 images, 600 scores, 119s
+  110/200 images, 660 scores, 130s
+  120/200 images, 720 scores, 142s
+  130/200 images, 780 scores, 154s
+  140/200 images, 840 scores, 166s
+  150/200 images, 900 scores, 178s
+  160/200 images, 960 scores, 190s
+  170/200 images, 1020 scores, 201s
+  180/200 images, 1080 scores, 213s
+  190/200 images, 1140 scores, 225s
+  200/200 images, 1200 scores, 237s
+  -> $PKG/full/k0/K0/run_meta_qwen3_vl_8b_20261210_170546.json
+DONE $PKG/full/k0/K0/results_qwen3_vl_8b_20261210_170546.csv
+--- k0 qwen3_vl_8b end 2026-12-10T17:09:59+08:00 elapsed 254s
+--- k2 qwen3_vl_8b begin 2026-12-10T17:09:59+08:00
+
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.08s/it]
+Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.09s/it]
+Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.10s/it]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.09it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.02it/s]
+[qwen3_vl_8b] proc=slow canvas=864x864 budget_px=746496 cell=32
+  10/200 images, 13s
+  20/200 images, 25s
+  30/200 images, 36s
+  40/200 images, 48s
+  50/200 images, 60s
+  60/200 images, 72s
+  70/200 images, 84s
+  80/200 images, 96s
+  90/200 images, 108s
+  100/200 images, 120s
+  110/200 images, 132s
+  120/200 images, 144s
+  130/200 images, 156s
+  140/200 images, 168s
+  150/200 images, 180s
+  160/200 images, 192s
+  170/200 images, 204s
+  180/200 images, 216s
+  190/200 images, 228s
+  200/200 images, 240s
+  -> $PKG/full/k2/K2/run_meta_qwen3_vl_8b_20261210_171000.json
+DONE $PKG/full/k2/K2/results_qwen3_vl_8b_20261210_171000.csv
+--- k2 qwen3_vl_8b end 2026-12-10T17:14:07+08:00 elapsed 248s
+--- k0 internvl3_5_8b begin 2026-12-10T17:14:07+08:00
+
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|██▌       | 1/4 [00:03<00:10,  3.54s/it]
+Loading checkpoint shards:  50%|█████     | 2/4 [00:06<00:06,  3.48s/it]
+Loading checkpoint shards:  75%|███████▌  | 3/4 [00:10<00:03,  3.42s/it]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:12<00:00,  2.73s/it]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:12<00:00,  3.00s/it]
+[internvl3_5_8b] native-HF | tile=448 tok/tile=256 | malignant=93229 benign=64209
+  10/200 images, 60 scores, 12s
+  20/200 images, 120 scores, 23s
+  30/200 images, 180 scores, 35s
+  40/200 images, 240 scores, 46s
+  50/200 images, 300 scores, 58s
+  60/200 images, 360 scores, 69s
+  70/200 images, 420 scores, 80s
+  80/200 images, 480 scores, 92s
+  90/200 images, 540 scores, 103s
+  100/200 images, 600 scores, 115s
+  110/200 images, 660 scores, 126s
+  120/200 images, 720 scores, 138s
+  130/200 images, 780 scores, 149s
+  140/200 images, 840 scores, 160s
+  150/200 images, 900 scores, 172s
+  160/200 images, 960 scores, 183s
+  170/200 images, 1020 scores, 195s
+  180/200 images, 1080 scores, 206s
+  190/200 images, 1140 scores, 218s
+  200/200 images, 1200 scores, 229s
+  -> $PKG/full/k0/K0/run_meta_internvl3_5_8b_20261210_171408.json
+DONE $PKG/full/k0/K0/results_internvl3_5_8b_20261210_171408.csv
+--- k0 internvl3_5_8b end 2026-12-10T17:18:13+08:00 elapsed 246s
+--- k2 internvl3_5_8b begin 2026-12-10T17:18:13+08:00
+
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.14s/it]
+Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.11s/it]
+Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.10s/it]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.15it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.04it/s]
+[internvl3_5_8b] native-HF | tile=448 tok/tile=256 | malignant=93229 benign=64209
+  10/200 images, 12s
+  20/200 images, 24s
+  30/200 images, 35s
+  40/200 images, 47s
+  50/200 images, 59s
+  60/200 images, 70s
+  70/200 images, 82s
+  80/200 images, 94s
+  90/200 images, 105s
+  100/200 images, 117s
+  110/200 images, 128s
+  120/200 images, 140s
+  130/200 images, 152s
+  140/200 images, 163s
+  150/200 images, 175s
+  160/200 images, 187s
+  170/200 images, 199s
+  180/200 images, 210s
+  190/200 images, 222s
+  200/200 images, 234s
+  -> $PKG/full/k2/K2/run_meta_internvl3_5_8b_20261210_171814.json
+DONE $PKG/full/k2/K2/results_internvl3_5_8b_20261210_171814.csv
+--- k2 internvl3_5_8b end 2026-12-10T17:22:14+08:00 elapsed 241s
+ALLDONE 2026-12-10T17:22:14+08:00 total 1410s

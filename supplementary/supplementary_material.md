@@ -1,6 +1,6 @@
 # Supplementary Material
 
-**Clinical context beats textbook dermoscopy rules for smartphone skin lesions with frozen vision–language models: a paired, placebo-controlled study**
+**Clinical facts help but textbook rules do not: prompt-level context in frozen vision–language models for smartphone skin lesions**
 
 Guoqi Li, Wenwei Zhu
 

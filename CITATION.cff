@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or these results, please cite the manuscript below."
-title: "Clinical context beats textbook dermoscopy rules for smartphone skin lesions with frozen vision–language models: a paired, placebo-controlled study"
+title: "Clinical facts help but textbook rules do not: prompt-level context in frozen vision–language models for smartphone skin lesions"
 type: software
 authors:
   - family-names: Li
@@ -10,7 +10,7 @@ authors:
   - family-names: Zhu
     given-names: Wenwei
     affiliation: "Department of Dermatology, First Medical Center of Chinese PLA General Hospital, Beijing, China"
-repository-code: "https://github.com/liguoqi-buaa/derm-k0k2-frozen-vlm"
+repository-code: "https://github.com/liguoqi-buaa/derm-prompt-context-repro"
 license: MIT
 keywords:
   - vision-language model
